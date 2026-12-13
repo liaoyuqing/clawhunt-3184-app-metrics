@@ -1,0 +1,62 @@
+# HELP http_requests_total Total number of HTTP requests handled by the public API.
+# TYPE http_requests_total counter
+http_requests_total{method="GET",route="/api/members/{id}",status_class="2xx"} 60.0
+http_requests_total{method="GET",route="/api/demo/slow",status_class="2xx"} 25.0
+http_requests_total{method="GET",route="/api/demo/fail",status_class="5xx"} 8.0
+http_requests_total{method="GET",route="/api/members/{id}",status_class="4xx"} 5.0
+# HELP http_requests_created Total number of HTTP requests handled by the public API.
+# TYPE http_requests_created gauge
+http_requests_created{method="GET",route="/api/members/{id}",status_class="2xx"} 1.7971754289705374e+09
+http_requests_created{method="GET",route="/api/demo/slow",status_class="2xx"} 1.7971754313530054e+09
+http_requests_created{method="GET",route="/api/demo/fail",status_class="5xx"} 1.7971754393845313e+09
+http_requests_created{method="GET",route="/api/members/{id}",status_class="4xx"} 1.79717543945689e+09
+# HELP http_request_duration_seconds HTTP request latency in seconds.
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="0.1",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="0.25",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="0.5",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="1.0",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="2.5",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="5.0",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_count{method="GET",route="/api/members/{id}"} 65.0
+http_request_duration_seconds_sum{method="GET",route="/api/members/{id}"} 0.09568619998754002
+http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/demo/slow"} 0.0
+http_request_duration_seconds_bucket{le="0.1",method="GET",route="/api/demo/slow"} 0.0
+http_request_duration_seconds_bucket{le="0.25",method="GET",route="/api/demo/slow"} 0.0
+http_request_duration_seconds_bucket{le="0.5",method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_bucket{le="1.0",method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_bucket{le="2.5",method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_bucket{le="5.0",method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_count{method="GET",route="/api/demo/slow"} 25.0
+http_request_duration_seconds_sum{method="GET",route="/api/demo/slow"} 7.721070300001884
+http_request_duration_seconds_bucket{le="0.05",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="0.1",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="0.25",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="0.5",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="1.0",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="2.5",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="5.0",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_count{method="GET",route="/api/demo/fail"} 8.0
+http_request_duration_seconds_sum{method="GET",route="/api/demo/fail"} 0.00689839999540709
+# HELP http_request_duration_seconds_created HTTP request latency in seconds.
+# TYPE http_request_duration_seconds_created gauge
+http_request_duration_seconds_created{method="GET",route="/api/members/{id}"} 1.7971754289705374e+09
+http_request_duration_seconds_created{method="GET",route="/api/demo/slow"} 1.7971754313530054e+09
+http_request_duration_seconds_created{method="GET",route="/api/demo/fail"} 1.7971754393845313e+09
+# HELP http_requests_in_flight HTTP requests currently being processed (excluding /metrics and /healthz).
+# TYPE http_requests_in_flight gauge
+http_requests_in_flight 0.0
+# HELP queue_backlog Pending tasks in the Redis queue:{queue} key, sampled every QUEUE_SAMPLE_INTERVAL seconds.
+# TYPE queue_backlog gauge
+queue_backlog{queue="demo"} 500.0
+# HELP queue_oldest_task_age_seconds Age in seconds of the oldest pending task in Redis queue:{queue}.
+# TYPE queue_oldest_task_age_seconds gauge
+queue_oldest_task_age_seconds{queue="demo"} 315.42637395858765
+# HELP worker_jobs_total Finished worker jobs by queue and result (success, failed, retried).
+# TYPE worker_jobs_total counter
+# HELP external_call_duration_seconds Latency of outbound calls to external systems.
+# TYPE external_call_duration_seconds histogram

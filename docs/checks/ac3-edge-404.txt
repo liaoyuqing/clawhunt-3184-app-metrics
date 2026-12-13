@@ -1,0 +1,41 @@
+﻿# AC3: public edge vs private metrics listener
+generated_at=2026-12-13T15:46:19Z
+edge_port=8080 metrics_port=9100
+
+## 1. public path through the edge, no internal header
+$ curl -sS -D - -o NUL "http://<loopback>:8080/metrics"
+HTTP/1.1 404 Not Found
+date: Sun, 13 Dec 2026 15:46:18 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+
+
+## 2. same edge, internal header present (control: the path exists upstream)
+$ curl -sS -o NUL -w "%{http_code}" -H "X-Internal-Edge: $Token" "http://<loopback>:8080/metrics"
+http_code=200
+
+## 3. private listener directly, reachable only from the private network
+$ curl -sS -D - -o ac3-private-body.txt "http://<loopback>:9100/metrics"
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 15:46:19 GMT
+server: uvicorn
+content-length: 1049
+content-type: text/plain; version=1.0.0; charset=utf-8
+
+
+private body: first 12 lines
+# HELP http_requests_total Total number of HTTP requests handled by the public API.
+# TYPE http_requests_total counter
+# HELP http_request_duration_seconds HTTP request latency in seconds.
+# TYPE http_request_duration_seconds histogram
+# HELP http_requests_in_flight HTTP requests currently being processed (excluding /metrics and /healthz).
+# TYPE http_requests_in_flight gauge
+http_requests_in_flight 0.0
+# HELP queue_backlog Pending tasks in the Redis queue:{queue} key, sampled every QUEUE_SAMPLE_INTERVAL seconds.
+# TYPE queue_backlog gauge
+queue_backlog{queue="demo"} 500.0
+# HELP queue_oldest_task_age_seconds Age in seconds of the oldest pending task in Redis queue:{queue}.
+# TYPE queue_oldest_task_age_seconds gauge
+
+RESULT=PASS

@@ -1,0 +1,26 @@
+# Machine-readable acceptance state. One row per check: AC or test or runtime probe.
+# fields: kind | id | item | expected | actual | evidence
+ac | AC1 | route label after GET /api/members/123 | /api/members/{id} | /api/members/{id} | docs/checks/ac1-pytest-route-label.txt
+test | AC1-1 | test_route_label_is_template_after_member_request | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-2 | test_route_label_has_no_concrete_id_for_many_ids | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-3 | test_counter_semantics_for_ac1_request | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-4 | test_latency_histogram_uses_declared_buckets | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-5 | test_four_xx_and_five_xx_status_classes | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-6 | test_unmatched_path_uses_bounded_fallback_label | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+test | AC1-7 | test_metrics_and_healthz_are_not_counted | PASSED | PASSED | docs/checks/ac1-pytest-route-label.txt
+ac | AC2 | simulated tasks in queue:demo | 500 | 500 | docs/checks/ac2-simulate-500.txt
+probe | AC2-1 | queue_backlog{queue=demo} on the private /metrics | 500 | 500 | docs/checks/ac2-metrics-exposition.txt
+probe | AC2-2 | queue_oldest_task_age_seconds{queue=demo} after a 300 s staggered seed | > 0 | 315.4 | docs/checks/ac2-metrics-exposition.txt
+probe | AC2-3 | dashboard report.json queue demo backlog | 500 | 500 | dashboard/report.json
+screenshot | AC2-4 | panel queue table shows demo backlog 500 | visible | visible | docs/checks/ac2-dashboard-backlog-500.png
+ac | AC3 | public edge GET /metrics | 404 | 404 | docs/checks/ac3-edge-404.txt
+probe | AC3-1 | edge, no internal header | 404 | 404 | docs/checks/ac3-edge-404.txt
+probe | AC3-2 | edge, internal header set (control) | 200 | 200 | docs/checks/ac3-edge-404.txt
+probe | AC3-3 | private listener directly | 200 | 200 | docs/checks/ac3-edge-404.txt
+ac | AC4 | README metric table vs code declarations | 7/7 documented | 7/7 documented, RESULT=PASS | docs/checks/ac4-readme-metric-table.txt
+test | AC4-1 | test_readme_metric_table_is_complete | PASSED | PASSED | docs/checks/pytest-full.txt
+test | AC4-2 | test_readme_documents_labels_and_buckets | PASSED | PASSED | docs/checks/pytest-full.txt
+test | AC4-3 | test_panel_json_has_required_panels | PASSED | PASSED | docs/checks/pytest-full.txt
+test | AC4-4 | test_every_panel_has_a_promql_expression | PASSED | PASSED | docs/checks/pytest-full.txt
+test | AC4-5 | test_panel_uses_five_minute_window_and_topk | PASSED | PASSED | docs/checks/pytest-full.txt
+test | AC-suite | full pytest suite | 31 passed, EXIT=0 | 31 passed, EXIT=0 | docs/checks/pytest-full.txt

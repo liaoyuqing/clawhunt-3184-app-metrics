@@ -1,0 +1,96 @@
+{
+  "window_seconds": 300,
+  "overall": {
+    "requests": 98.0,
+    "errors_5xx": 8.0,
+    "error_rate_5xx": 0.08163265306122448,
+    "p50": 0.03356164383561644,
+    "p95": 0.45099999999999996,
+    "p99": 0.49019999999999997
+  },
+  "routes": [
+    {
+      "route": "/api/members/{id}",
+      "requests": 65.0,
+      "errors_5xx": 0.0,
+      "error_rate_5xx": 0.0,
+      "p50": 0.025,
+      "p95": 0.0475,
+      "p99": 0.049499999999999995,
+      "in_5xx": false
+    },
+    {
+      "route": "/api/demo/slow",
+      "requests": 25.0,
+      "errors_5xx": 0.0,
+      "error_rate_5xx": 0.0,
+      "p50": 0.375,
+      "p95": 0.4875,
+      "p99": 0.4975,
+      "in_5xx": false
+    },
+    {
+      "route": "/api/demo/fail",
+      "requests": 8.0,
+      "errors_5xx": 8.0,
+      "error_rate_5xx": 1.0,
+      "p50": 0.025,
+      "p95": 0.0475,
+      "p99": 0.0495,
+      "in_5xx": true
+    }
+  ],
+  "top_slow_routes": [
+    {
+      "route": "/api/demo/slow",
+      "requests": 25.0,
+      "errors_5xx": 0.0,
+      "error_rate_5xx": 0.0,
+      "p50": 0.375,
+      "p95": 0.4875,
+      "p99": 0.4975,
+      "in_5xx": false
+    },
+    {
+      "route": "/api/members/{id}",
+      "requests": 65.0,
+      "errors_5xx": 0.0,
+      "error_rate_5xx": 0.0,
+      "p50": 0.025,
+      "p95": 0.0475,
+      "p99": 0.049499999999999995,
+      "in_5xx": false
+    },
+    {
+      "route": "/api/demo/fail",
+      "requests": 8.0,
+      "errors_5xx": 8.0,
+      "error_rate_5xx": 1.0,
+      "p50": 0.025,
+      "p95": 0.0475,
+      "p99": 0.0495,
+      "in_5xx": true
+    }
+  ],
+  "top_error_routes": [
+    {
+      "route": "/api/demo/fail",
+      "requests": 8.0,
+      "errors_5xx": 8.0,
+      "error_rate_5xx": 1.0,
+      "p50": 0.025,
+      "p95": 0.0475,
+      "p99": 0.0495,
+      "in_5xx": true
+    }
+  ],
+  "queues": [
+    {
+      "queue": "demo",
+      "backlog": 500,
+      "oldest_age_seconds": 431.3049564361572,
+      "worker_jobs": {}
+    }
+  ],
+  "external_calls": {}
+}

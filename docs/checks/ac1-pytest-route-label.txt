@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- E:\AI�ӵ�\Clawhunt\delivery\work\3184\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\AI�ӵ�\Clawhunt\delivery\work\3184\project
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_route_labels.py::test_route_label_is_template_after_member_request PASSED [ 14%]
+tests/test_route_labels.py::test_route_label_has_no_concrete_id_for_many_ids PASSED [ 28%]
+tests/test_route_labels.py::test_counter_semantics_for_ac1_request PASSED [ 42%]
+tests/test_route_labels.py::test_latency_histogram_uses_declared_buckets PASSED [ 57%]
+tests/test_route_labels.py::test_four_xx_and_five_xx_status_classes PASSED [ 71%]
+tests/test_route_labels.py::test_unmatched_path_uses_bounded_fallback_label PASSED [ 85%]
+tests/test_route_labels.py::test_metrics_and_healthz_are_not_counted PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_route_labels.py::test_route_label_is_template_after_member_request
+  E:\AI�ӵ�\Clawhunt\delivery\work\3184\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 1 warning in 0.38s =========================
+EXIT=0

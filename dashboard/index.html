@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App overview - member space platform</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{padding:18px 24px;background:#111827;border-bottom:1px solid #1f2937}
+h1{margin:0;font-size:20px}
+.sub{color:#94a3b8;font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 24px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px}
+.label{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
+.value{font-size:26px;font-weight:600;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #334155;font-size:13px}
+th{color:#94a3b8;font-weight:500}
+section{padding:6px 24px 18px}
+h2{font-size:15px;margin:14px 0 8px;color:#cbd5e1}
+.warn{color:#fca5a5}
+.ok{color:#86efac}
+tbody tr.hl td{background:#052e16;color:#86efac;font-weight:600}
+#queues tbody tr.demo td{background:#052e16;color:#bbf7d0;font-weight:700}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#1f2937;font-size:11px;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>App overview <span class="badge">snapshot preview</span><span class="badge" id="mode">report.json</span></h1>
+  <div class="sub" id="generated">loading dashboard/report.json ...</div>
+</header>
+<div class="grid">
+  <div class="card"><div class="label">HTTP 5xx error rate</div><div class="value" id="err">-</div></div>
+  <div class="card"><div class="label">Requests (window)</div><div class="value" id="req">-</div></div>
+  <div class="card"><div class="label">Latency P50 / P95 / P99</div><div class="value" id="lat" style="font-size:18px">-</div></div>
+  <div class="card"><div class="label">Queue backlog (all queues)</div><div class="value" id="qtotal">-</div></div>
+</div>
+<section>
+  <h2>Top 10 slowest routes (by P95)</h2>
+  <table id="slow"><thead><tr><th>#</th><th>route</th><th>requests</th><th>P50</th><th>P95</th><th>P99</th></tr></thead><tbody></tbody></table>
+  <h2>Top 10 erroring routes (5xx rate)</h2>
+  <table id="errs"><thead><tr><th>#</th><th>route</th><th>5xx</th><th>requests</th><th>5xx rate</th></tr></thead><tbody></tbody></table>
+</section>
+<section id="queues-section">
+  <h2>Queue backlog and oldest task age</h2>
+  <table id="queues"><thead><tr><th>queue</th><th>backlog</th><th>oldest task (s)</th><th>worker success</th><th>worker failed</th><th>worker retried</th></tr></thead><tbody></tbody></table>
+</section>
+<script>
+function ms(v){ if(v===null||v===undefined) return "-"; return (v*1000).toFixed(1)+" ms"; }
+function pct(v){ return (100*v).toFixed(2)+" %"; }
+function render(d){
+  document.getElementById("err").textContent = pct(d.overall.error_rate_5xx);
+  document.getElementById("err").className = "value " + (d.overall.error_rate_5xx > 0.05 ? "warn" : "ok");
+  document.getElementById("req").textContent = d.overall.requests;
+  document.getElementById("lat").textContent = ms(d.overall.p50) + " / " + ms(d.overall.p95) + " / " + ms(d.overall.p99);
+  var qtotal = 0; d.queues.forEach(function(q){ qtotal += q.backlog; });
+  document.getElementById("qtotal").textContent = qtotal;
+  var slow = document.querySelector("#slow tbody"); slow.innerHTML = "";
+  d.top_slow_routes.forEach(function(r, i){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+(i+1)+"</td><td>"+r.route+"</td><td>"+r.requests+"</td><td>"+ms(r.p50)+"</td><td>"+ms(r.p95)+"</td><td>"+ms(r.p99)+"</td>";
+    slow.appendChild(tr);
+  });
+  var errs = document.querySelector("#errs tbody"); errs.innerHTML = "";
+  d.top_error_routes.forEach(function(r, i){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+(i+1)+"</td><td>"+r.route+"</td><td>"+r.errors_5xx+"</td><td>"+r.requests+"</td><td>"+pct(r.error_rate_5xx)+"</td>";
+    errs.appendChild(tr);
+  });
+  var qs = document.querySelector("#queues tbody"); qs.innerHTML = "";
+  d.queues.forEach(function(q){
+    var w = q.worker_jobs || {};
+    var tr = document.createElement("tr");
+    if (q.queue === "demo") tr.className = "demo";
+    tr.innerHTML = "<td>"+q.queue+"</td><td class=\"qb\">"+q.backlog+"</td><td>"+(+q.oldest_age_seconds).toFixed(1)+"</td><td>"+(w.success||0)+"</td><td>"+(w.failed||0)+"</td><td>"+(w.retried||0)+"</td>";
+    qs.appendChild(tr);
+  });
+  document.getElementById("generated").textContent = "snapshot from dashboard/report.json; deployed panel uses the 5 minute PromQL in dashboard/app-overview.json";
+  document.getElementById("mode").textContent = "snapshot";
+  document.body.setAttribute("data-rendered", "1");
+}
+fetch("report.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(render).catch(function(e){
+  document.getElementById("generated").textContent = "report.json missing: " + e;
+});
+</script>
+</body>
+</html>
